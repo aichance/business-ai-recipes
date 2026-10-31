@@ -11,7 +11,7 @@ If State Lens is useful in your workflow, [star this repo](https://github.com/ai
 
 [![Actual common0.6.1 synthetic report: the app shows 1,234.57 and Saved while selected saved-value changes show 1234.567 to 1234.57 beside the screenshot.](docs/state-lens-format-v0.6.1-poster.png)](https://aichance.github.io/business-ai-recipes/state-lens-format.html)
 
-[**Reveal the saved-value difference**](https://aichance.github.io/business-ai-recipes/state-lens-format.html) · [**25-second comparison replay (0.6.1)**](https://aichance.github.io/business-ai-recipes/state-lens-format-v0.6.1.mp4) · [**Previous Node release0.6.1**](https://github.com/aichance/business-ai-recipes/releases/tag/state-lens-v0.6.1-experimental.1) · [**Copy one file into your Playwright test**](docs/state-lens-install.md) · [**Record your own app without a test**](docs/state-lens-manual.md)
+[**Reveal the saved-value difference**](https://aichance.github.io/business-ai-recipes/state-lens-format.html) · [**25-second comparison replay (0.6.1)**](https://aichance.github.io/business-ai-recipes/state-lens-format-v0.6.1.mp4) · [**Experimental release0.7 (Python + Node)**](https://github.com/aichance/business-ai-recipes/releases/tag/state-lens-v0.7.0-experimental.1) · [**Copy one file into your Playwright test**](docs/state-lens-install.md) · [**Record your own app without a test**](docs/state-lens-manual.md)
 
 **Python Playwright:** [copy one versioned file into your existing synchronous HTTP(S) Page test](docs/state-lens-python.md). No extra Node.js installation or new test runner; keep your waits and assertions. [Source and preview checks](tools/playwright-state-lens/python/README.md).
 
