@@ -33,8 +33,8 @@ The checks permitted only GET/HEAD requests to the public app origin.
 
 ## Inspect the selected state beside the UI
 
-[Open the default-classifier HTML](state-lens-merchant-rules-default.html) ·
-[Open the user-override HTML](state-lens-merchant-rules-override.html)
+[Open the default-classifier HTML](https://aichance.github.io/business-ai-recipes/state-lens-merchant-rules-default.html) ·
+[Open the user-override HTML](https://aichance.github.io/business-ai-recipes/state-lens-merchant-rules-override.html)
 
 Each common-library HTML contains five selected-state checkpoints and screenshots:
 fictional demo, category decision, original reload, new CSV import, imported-row reload.
