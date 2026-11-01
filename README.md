@@ -55,6 +55,11 @@ savings have not been measured. [Results and limits](docs/state-lens-results.md)
 with the common helper; an authored best-record overwrite gives the same four
 failures in both variants. [Real app timelines, caller-owned tests and scope](docs/state-lens-nvim-native.md). Operator runs with synthetic progress.
 
+**Category rules across CSV imports:** four fresh-browser operator checks on Meisai Lens
+with fictional data confirmed `dining` for a new transaction by default and `other`
+after a user override, including reload. Plain Playwright and common State Lens0.7
+agreed. [Reproducer, selected-state HTMLs and limits](docs/state-lens-merchant-rules.md).
+
 **Dated IndexedDB records:** version0.4.0 keeps Date values distinct from ISO
 strings using explicit type paths, including alongside undefined fields.
 [Representation and native comparison](docs/state-lens-dates.md).
