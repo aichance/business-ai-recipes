@@ -16,6 +16,13 @@ from zipfile import ZipFile
 from recipe import Refused, apply_local, approve, prepare, read_json, validate_plan
 
 EXPECTED_FILES = {
+    'docs/state-lens-merchant-rules-case.mjs',
+    'docs/state-lens-merchant-rules-default.html',
+    'docs/state-lens-merchant-rules-default.png',
+    'docs/state-lens-merchant-rules-measurements.json',
+    'docs/state-lens-merchant-rules-override.html',
+    'docs/state-lens-merchant-rules-override.png',
+    'docs/state-lens-merchant-rules.md',
     'tools/playwright-state-lens/python/README.md',
     'tools/playwright-state-lens/python/build.mjs',
     'tools/playwright-state-lens/python/fixture.html',

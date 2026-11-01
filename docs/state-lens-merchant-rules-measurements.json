@@ -1,0 +1,223 @@
+{
+  "observedAt": "2026-11-01T06:42:39.365Z",
+  "kind": "LIVE_APP_FICTIONAL_OPERATOR_COMPARISON_NOT_ADOPTION",
+  "app": "https://meisai-lens.vercel.app",
+  "appSourceCommit": null,
+  "appIdentity": "Two observed live JS asset hashes, not a deployment source commit",
+  "commonVersion": "0.7.0-experimental.1",
+  "commonSHA256": "7fa480e5d8286d3c7ae51c695bb0e9d16f24ef8f712438c37338451736e2437c",
+  "caseScriptSHA256": "d48903f40389a1601e3511a0b97819d9b9aaa8bcc47a7974ed4591b823563759",
+  "node": "v22.23.4",
+  "playwright": "1.64.0",
+  "chromium": "156.0.8078.4",
+  "freshContexts": 4,
+  "nativeAndLensSemanticOutcomesEqual": true,
+  "assertionResult": "PASS",
+  "individualDeveloperExecutionCredit": 0,
+  "realFinancialDataUsed": false,
+  "sourceOrServerMutation": false,
+  "limits": "Sequential observations, not causal/timing or financial correctness proof. Index0 changes identity on import and is asserted explicitly. No claim of a defect or time savings.",
+  "platform": "macOS",
+  "runs": [
+    {
+      "variant": "default-native",
+      "override": false,
+      "observer": false,
+      "originalDate": "2026-11-19",
+      "importedDate": "2026-11-28",
+      "merchant": "カフェ こもれび",
+      "amount": 1731,
+      "nativeTransactionCounts": [
+        48,
+        48,
+        48,
+        49,
+        49
+      ],
+      "nativeRuleCounts": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "nativeOriginalCategories": [
+        "dining",
+        "dining",
+        "dining",
+        "dining",
+        "dining"
+      ],
+      "nativeImportedCategories": [
+        null,
+        null,
+        null,
+        "dining",
+        "dining"
+      ],
+      "selectedCheckpoints": 0,
+      "sourceAssets": {
+        "/_next/static/chunks/10qk6v6416kh8.js": {
+          "sha256": "273a53e7e267ffba3a532d5d7c9ce70d6716c22a4fb3f02fa6acd1d9e5c608cd",
+          "bytes": 23762
+        },
+        "/_next/static/chunks/3w_8ynrp9pvv7.js": {
+          "sha256": "df7c6510f45cdad902225fc20ba2a85e1bf4acda6faf15b0ad244bef5ced7466",
+          "bytes": 31866
+        }
+      },
+      "blockedRequests": [],
+      "pageErrors": []
+    },
+    {
+      "variant": "default-lens",
+      "override": false,
+      "observer": true,
+      "originalDate": "2026-11-19",
+      "importedDate": "2026-11-28",
+      "merchant": "カフェ こもれび",
+      "amount": 1731,
+      "nativeTransactionCounts": [
+        48,
+        48,
+        48,
+        49,
+        49
+      ],
+      "nativeRuleCounts": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "nativeOriginalCategories": [
+        "dining",
+        "dining",
+        "dining",
+        "dining",
+        "dining"
+      ],
+      "nativeImportedCategories": [
+        null,
+        null,
+        null,
+        "dining",
+        "dining"
+      ],
+      "selectedCheckpoints": 5,
+      "sourceAssets": {
+        "/_next/static/chunks/10qk6v6416kh8.js": {
+          "sha256": "273a53e7e267ffba3a532d5d7c9ce70d6716c22a4fb3f02fa6acd1d9e5c608cd",
+          "bytes": 23762
+        },
+        "/_next/static/chunks/3w_8ynrp9pvv7.js": {
+          "sha256": "df7c6510f45cdad902225fc20ba2a85e1bf4acda6faf15b0ad244bef5ced7466",
+          "bytes": 31866
+        }
+      },
+      "blockedRequests": [],
+      "pageErrors": []
+    },
+    {
+      "variant": "override-native",
+      "override": true,
+      "observer": false,
+      "originalDate": "2026-11-19",
+      "importedDate": "2026-11-28",
+      "merchant": "カフェ こもれび",
+      "amount": 1731,
+      "nativeTransactionCounts": [
+        48,
+        48,
+        48,
+        49,
+        49
+      ],
+      "nativeRuleCounts": [
+        0,
+        1,
+        1,
+        1,
+        1
+      ],
+      "nativeOriginalCategories": [
+        "dining",
+        "other",
+        "other",
+        "other",
+        "other"
+      ],
+      "nativeImportedCategories": [
+        null,
+        null,
+        null,
+        "other",
+        "other"
+      ],
+      "selectedCheckpoints": 0,
+      "sourceAssets": {
+        "/_next/static/chunks/10qk6v6416kh8.js": {
+          "sha256": "273a53e7e267ffba3a532d5d7c9ce70d6716c22a4fb3f02fa6acd1d9e5c608cd",
+          "bytes": 23762
+        },
+        "/_next/static/chunks/3w_8ynrp9pvv7.js": {
+          "sha256": "df7c6510f45cdad902225fc20ba2a85e1bf4acda6faf15b0ad244bef5ced7466",
+          "bytes": 31866
+        }
+      },
+      "blockedRequests": [],
+      "pageErrors": []
+    },
+    {
+      "variant": "override-lens",
+      "override": true,
+      "observer": true,
+      "originalDate": "2026-11-19",
+      "importedDate": "2026-11-28",
+      "merchant": "カフェ こもれび",
+      "amount": 1731,
+      "nativeTransactionCounts": [
+        48,
+        48,
+        48,
+        49,
+        49
+      ],
+      "nativeRuleCounts": [
+        0,
+        1,
+        1,
+        1,
+        1
+      ],
+      "nativeOriginalCategories": [
+        "dining",
+        "other",
+        "other",
+        "other",
+        "other"
+      ],
+      "nativeImportedCategories": [
+        null,
+        null,
+        null,
+        "other",
+        "other"
+      ],
+      "selectedCheckpoints": 5,
+      "sourceAssets": {
+        "/_next/static/chunks/10qk6v6416kh8.js": {
+          "sha256": "273a53e7e267ffba3a532d5d7c9ce70d6716c22a4fb3f02fa6acd1d9e5c608cd",
+          "bytes": 23762
+        },
+        "/_next/static/chunks/3w_8ynrp9pvv7.js": {
+          "sha256": "df7c6510f45cdad902225fc20ba2a85e1bf4acda6faf15b0ad244bef5ced7466",
+          "bytes": 31866
+        }
+      },
+      "blockedRequests": [],
+      "pageErrors": []
+    }
+  ]
+}
