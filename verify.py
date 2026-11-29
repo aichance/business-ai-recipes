@@ -138,6 +138,7 @@ EXPECTED_FILES = {
     'docs/state-lens.html',
     'docs/state-lens-good.html',
     'docs/state-lens-results.md',
+    'docs/state-lens-trace-diff-sample.zip',
     'docs/state-lens-measurements.json',
     'docs/state-lens-preview.png',
     'docs/state-lens-demo.mp4',

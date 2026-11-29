@@ -8,18 +8,29 @@ It runs with Python 3.9+ and its standard library. The browser, app and test can
 stay closed. Tested with Chromium traces from Node Playwright 1.64.0 (trace
 format 10) and Python Playwright 1.62.0 (trace format 8).
 
+To try the commands below, download the [synthetic reload-loss sample](state-lens-trace-diff-sample.zip)
+and save it as `trace.zip` beside the script. The sample includes four recorded
+storage states and one reload. Expect `/body` to become an empty string and
+`/revision` to change from 1 to 2. The commands work offline with Python and
+these two files.
+
 1. Open [`trace_diff.py`](../tools/playwright-state-lens/trace_diff.py) on GitHub
    and select **Download raw file**. Save it beside your trace. If you already
    have the checkout, you can use the script there. Run
    `python3 trace_diff.py --version` to see the version.
-2. Select your app's exact origin (scheme, host and port) and one known key.
-   Use the address from the trace, even if the app's current port has changed.
-   If you need to look up the address, run `python3 trace_diff.py trace.zip
-   --list-origins` on one line. This lists only origins included in successful
-   captures and does not show storage values. Choose the origin for your app.
+2. If you do not know your app's exact origin in this trace, list the origins
+   included in successful captures. This command shows origins only.
 
    ```sh
-   python3 trace_diff.py trace.zip --origin http://localhost:3000 --indexeddb drafts notes current
+   python3 trace_diff.py trace.zip --list-origins
+   ```
+
+   Find your app's origin in `origins` and copy it exactly, including any
+   port. In the comparison command, replace `TRACE_ORIGIN` with that value
+   before running it. Your app can stay closed.
+
+   ```sh
+   python3 trace_diff.py trace.zip --origin "TRACE_ORIGIN" --indexeddb drafts notes current
    ```
 
    Replace `drafts notes current` with the database, store and string key. Those
