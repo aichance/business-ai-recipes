@@ -16,6 +16,8 @@ from zipfile import ZipFile
 from recipe import Refused, apply_local, approve, prepare, read_json, validate_plan
 
 EXPECTED_FILES = {
+    'tools/playwright-state-lens/trace_diff.py',
+    'tools/playwright-state-lens/python/test_trace_diff.py',
     'docs/state-lens-merchant-rules-case.mjs',
     'docs/state-lens-merchant-rules-default.html',
     'docs/state-lens-merchant-rules-default.png',
