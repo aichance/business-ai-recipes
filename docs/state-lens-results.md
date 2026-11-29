@@ -1,5 +1,52 @@
 # State Lens: selected values beside the UI steps
 
+## Compare saved values in an existing trace ZIP
+
+Use this experimental, offline command if the trace already contains at least
+two explicit `context.storageState()` results from the same browser context.
+It runs with Python 3.9+ and its standard library. The browser, app and test can
+stay closed. Tested with Chromium traces from Node Playwright 1.64.0 (trace
+format 10) and Python Playwright 1.62.0 (trace format 8).
+
+1. Open [`trace_diff.py`](../tools/playwright-state-lens/trace_diff.py) on GitHub
+   and select **Download raw file**. Save it beside your trace. If you already
+   have the checkout, you can use the script there. Run
+   `python3 trace_diff.py --version` to see the version.
+2. Select your app's exact origin (scheme, host and port) and one known key.
+   Use the address from the trace, even if the app's current port has changed.
+   If you need to look up the address, run `python3 trace_diff.py trace.zip
+   --list-origins` on one line. This lists only origins included in successful
+   captures and does not show storage values. Choose the origin for your app.
+
+   ```sh
+   python3 trace_diff.py trace.zip --origin http://localhost:3000 --indexeddb drafts notes current
+   ```
+
+   Replace `drafts notes current` with the database, store and string key. Those
+   captures must have requested `indexedDB: true`. For a JSON localStorage key,
+   use `--local-storage your-key --json` instead of `--indexeddb …`. Omit
+   `--json` for a plain text value.
+3. In `checkpoints`, find the first row after the reload. `reloadsBetween` lists
+   completed `page.reload()` calls recorded between two samples. `atMs` is
+   elapsed time since that trace stream started. `CHANGED` lists fields in
+   `differences` as JSON pointers (`""` means the whole value). `UNCHANGED`
+   means the two selected values match. `INCONCLUSIVE` means a value or pair
+   could not be compared. `ABSENT` means the key was missing from a captured
+   store or captured origin's localStorage list. Check the individual row's
+   `comparison` even if the report has another observable pair.
+
+The tool compares adjacent recorded samples within each browser-context log.
+A reload marker brackets an observation interval. JSON objects are compared
+by field and arrays as whole values. This preview reads localStorage strings
+and plain-JSON IndexedDB records with string keys. Captures omitted from the
+trace, sessionStorage and encoded IndexedDB values are outside its coverage.
+If your existing trace has no suitable samples, use
+[live capture](../tools/playwright-state-lens/README.md#record-your-own-app-without-writing-a-test)
+or [your existing test](../tools/playwright-state-lens/README.md#add-it-to-your-existing-playwright-test)
+for the next run. For trial feedback, the script version, the workflow, and what
+you found are enough. Keep private traces and selected values local.
+[Measured comparison and reproduction](#compare-the-same-existing-zip-with-trace-diff).
+
 Current download: **0.4.0-experimental.1**. The authored control below began in0.1;
 its preserved recordings remain linked on the replay page. The current0.4
 synthetic rerun retains both native-agreement outcomes. [Date values and type
@@ -88,6 +135,45 @@ capture, demonstrated time saving or a claim that Trace cannot show the values.
 The command reads a Playwright1.64 trace layout observed in this demo; other
 trace formats are unverified. Reproducing it is an operator experiment, not
 an external own-project trial.
+
+### Compare the same existing ZIP with Trace Diff
+
+Trace Diff `0.1.0-experimental.1` was checked against the published extraction
+above using the same two already-recorded native ZIPs from the bundled demo.
+The recovery step only read the ZIPs. Each ZIP contained four explicit native
+samples. The published command and Trace Diff matched the four expected
+IndexedDB values in each case. LocalStorage gave the same results in Trace Diff.
+
+| Existing synthetic ZIP | After save | After reload | Trace Diff result |
+| --- | --- | --- | --- |
+| `reload-loss-standard-trace.zip` | `Keep this launch draft`, revision 1 | Empty body, revision 2 | `CHANGED` on `/body` and `/revision`, with a reload between the adjacent samples |
+| `good-standard-trace.zip` | `Keep this launch draft`, revision 1 | Same body, revision 1 | `UNCHANGED`, with a reload between the adjacent samples |
+
+The task was to identify the interval across the reload and the changed fields
+for one known key, starting with the ZIP and the storage selection at hand.
+Both methods used one extraction command. With the published command, the
+operator also aligned the unlabeled results with the recorded reload and
+compared the two results by hand (three task operations including extraction).
+Trace Diff placed the interval and selected field differences in its single
+command's output (one task operation). This counts operations for the authored
+examples. First-time setup, developer time and independent adoption were not
+measured.
+
+From `tools/playwright-state-lens`, run the same selection against each demo
+ZIP. Replace the origin below with the one recorded in that ZIP (the demo
+chooses a new local port on each run).
+
+```sh
+python3 trace_diff.py /path/to/reload-loss-standard-trace.zip \
+  --origin http://127.0.0.1:37249 --indexeddb drafts notes current
+```
+
+Playwright 1.64.0 Test Runner traces provided additional controls. Two calls
+with IndexedDB enabled exposed the expected overwrite. Two localStorage-only
+calls yielded `INCONCLUSIVE` for IndexedDB and the expected overwrite for
+localStorage. An ordinary trace without any `storageState()` calls yielded
+`INCONCLUSIVE` for both selections. The timestamps identify trace observations
+and recorded reload actions. See the [usage and supported inputs](#compare-saved-values-in-an-existing-trace-zip).
 
 ## Existing plain-Playwright consumer
 
