@@ -51,11 +51,29 @@ A reload marker brackets an observation interval. JSON objects are compared
 by field and arrays as whole values. This preview reads localStorage strings
 and plain-JSON IndexedDB records with string keys. Captures omitted from the
 trace, sessionStorage and encoded IndexedDB values are outside its coverage.
-If your existing trace has no suitable samples, use
-[live capture](../tools/playwright-state-lens/README.md#record-your-own-app-without-writing-a-test)
-or [your existing test](../tools/playwright-state-lens/README.md#add-it-to-your-existing-playwright-test)
-for the next run. For trial feedback, the script version, the workflow, and what
-you found are enough. Keep private traces and selected values local.
+
+### Record two samples in your existing test
+
+If `--list-origins` returns `INCONCLUSIVE` with no origins, check that tracing
+is active before the first `storageState()` call. In your existing Node
+Playwright save/reload test, add one capture after your save confirmation and
+one after your app finishes loading. Keep both captures in the same traced
+browser context and keep your existing waits and assertions.
+
+```js
+// After your existing save and its confirmation:
+await page.context().storageState({ indexedDB: true });
+await page.reload(); // Use your existing reload here.
+// After your existing wait for the app to finish loading:
+await page.context().storageState({ indexedDB: true });
+```
+
+Save the new trace ZIP, run `--list-origins` again, and compare your own key.
+For localStorage alone, `storageState()` is enough. Use `indexedDB: true` on
+both calls for IndexedDB. If you need a new capture without an existing test,
+use [live capture](../tools/playwright-state-lens/README.md#record-your-own-app-without-writing-a-test).
+For trial feedback, share the script version, the app workflow, and the
+observed change or blocker. Keep private traces and selected values local.
 [Measured comparison and reproduction](#compare-the-same-existing-zip-with-trace-diff).
 
 Current download: **0.4.0-experimental.1**. The authored control below began in0.1;
