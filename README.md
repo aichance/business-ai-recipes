@@ -6,6 +6,8 @@ Put selected **localStorage / sessionStorage / IndexedDB values, field changes a
 beside the actions in your existing Playwright test. Open one local HTML report
 when a save/reload flow fails. Experimental, MIT, no account or API key.
 
+[Try Trace Diff with a 585-byte synthetic sample](docs/state-lens-results.md#compare-saved-values-in-an-existing-trace-zip) to see how a saved draft disappears after reload. Runs offline after download with Python 3.9+.
+
 If State Lens is useful in your workflow, [star this repo](https://github.com/aichance/business-ai-recipes).
 [Share a result or blocker](https://github.com/aichance/business-ai-recipes/issues/new?title=%5BState%20Lens%5D%20Own-app%20trial) to help choose the next improvement.
 
